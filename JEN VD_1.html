@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine?</title>
+  <style>
+    :root{
+      --pink:#ff7eb9;
+      --soft:#ffe6f2;
+      --heart:#ff4d6d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: 'Comic Sans MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #fff 0%, var(--soft) 35%, #ffd1e8 100%);
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+    }
+    .card{
+      background:white; border-radius:28px; padding:22px; max-width:420px; width:92%;
+      box-shadow:0 20px 40px rgba(0,0,0,.15); position:relative; overflow:hidden;
+    }
+    .ribbon{
+      position:absolute; inset:auto -40px 18px auto; transform:rotate(-6deg);
+      background:var(--pink); color:white; padding:8px 22px; border-radius:999px;
+      box-shadow:0 10px 20px rgba(0,0,0,.2);
+    }
+    .kitty{
+      display:flex; gap:10px; align-items:center; justify-content:center; margin-top:6px;
+    }
+    .kitty img{width:90px}
+    h1{
+      text-align:center; margin:8px 0 6px; color:#ff5c8a; font-size:1.6rem;
+    }
+    p{
+      text-align:center; color:#555; margin:0 0 14px;
+    }
+    .question{
+      text-align:center; font-size:1.25rem; margin:12px 0 18px;
+    }
+    .btns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    button{
+      border:none; padding:14px 12px; border-radius:16px; font-size:1rem; cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease; box-shadow:0 10px 18px rgba(0,0,0,.12);
+    }
+    .yes{background:linear-gradient(135deg, #ff7eb9, #ff4d6d); color:white}
+    .no{background:#f1f1f1}
+    button:hover{transform:translateY(-2px)}
+    .hearts{font-size:1.4rem; text-align:center; margin-top:10px}
+    footer{margin-top:12px; text-align:center; color:#888; font-size:.85rem}
+    .gif{display:flex; justify-content:center; margin:10px 0}
+    .gif img{width:160px; border-radius:16px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="ribbon">💌 For Jen</div>
+    <div class="kitty">
+      <img alt="Hello Kitty" src="https://media.tenor.com/0sZ8YbXy7YwAAAAC/hello-kitty-love.gif" />
+    </div>
+    <h1>Hey Jen ✨</h1>
+    <p>From my heart to yours</p>
+    <div class="question">Will you be my Valentine? 💖</div>
+    <div class="gif">
+      <img alt="Cute hearts" src="https://media.tenor.com/jx6kQ5qYp8QAAAAC/hello-kitty-hearts.gif" />
+    </div>
+    <div class="btns">
+      <button class="yes" onclick="sendWA('Sí')">Sí 💕</button>
+      <button class="no" onclick="sendWA('No')">No 🙈</button>
+    </div>
+    <div class="hearts">💗 💖 💘</div>
+    <footer>Made with love 🐱🎀</footer>
+  </div>
+
+  <script>
+    // Replace with your WhatsApp number in international format, e.g. 521XXXXXXXXXX
+    const MY_WA = '5219831407630';
+    function sendWA(answer){
+      const text = encodeURIComponent(`Jen answered: ${answer} 💌`);
+      window.location.href = `https://wa.me/${MY_WA}?text=${text}`;
+    }
+  </script>
+</body>
+</html>
